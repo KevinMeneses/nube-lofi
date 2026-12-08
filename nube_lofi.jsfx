@@ -672,7 +672,7 @@ while (_d >= HBOT) (
 );
 _wi = hw; _ncol = floor(hgw / SC);
 _spc = 600 / _ncol;
-_c = 0;
+_c = 0; _pya = -1;
 _yb = hy + hh - 1;
 loop(_ncol,
   _age = (_ncol - 1 - _c) * _spc;
@@ -685,9 +685,15 @@ loop(_ncol,
     _i += 1;
   );
   _xx = hx + _c * SC;
-  acc(0.50); gfx_line(_xx, h2y(_vo), _xx, _yb);
-  _va > HBOT ? ( _ya = h2y(_va); gfx_set(1.0, 0.36, 0.33, 0.30); gfx_line(_xx, _ya, _xx, _yb); gfx_set(1.0, 0.42, 0.38, 1); gfx_rect(_xx, _ya, SC, 2 * SC, 1); );
+  // salida rellena (ambar); entrada como puntos grises; lo que cambia, una linea roja fina encima (no tapa la salida)
+  acc(0.55); gfx_line(_xx, h2y(_vo), _xx, _yb);
+  acc(1); gfx_rect(_xx, h2y(_vo), SC, SC, 1);
   gfx_set(0.80, 0.82, 0.88, 0.7); gfx_rect(_xx, h2y(_vi), SC, SC, 1);
+  _va > HBOT ? (
+    _ya = h2y(_va); gfx_set(1.0, 0.42, 0.38, 0.95);
+    _pya >= 0 ? ( gfx_line(_xx - SC, _pya, _xx, _ya, 1); SC > 1 ? gfx_line(_xx - SC, _pya + 1, _xx, _ya + 1, 1); ) : gfx_rect(_xx, _ya, SC, SC, 1);
+    _pya = _ya;
+  ) : _pya = -1;
   _c += 1;
 );
 hit_add(hx, hy, hgw, hh, 140);
@@ -728,12 +734,13 @@ fnt(4); gfx_set(0.55, 0.58, 0.65, 1); text_l("BANDA", bx0 + 12 * SC, dy + 6 * SC
 _gx = bx0 + 12 * SC; _gw = BW - 24 * SC; _gy = dy + 26 * SC; _gh = dh - 48 * SC;
 gfx_set(0.13, 0.14, 0.18, 1); gfx_rect(_gx, _gy, _gw, _gh, 1);
 function f2x(f) ( _gx + _gw * log(f / 20) / log(1000) );
-function g2y(d) ( _gy + _gh * clamp((12 - d) / 48, 0, 1) );
+function g2y(d) ( _gy + _gh * clamp((6 - d) / 36, 0, 1) );
 fnt(4);
 _f = 100; loop(3, gfx_set(1, 1, 1, 0.06); gfx_line(f2x(_f), _gy, f2x(_f), _gy + _gh);
   gfx_set(0.45, 0.48, 0.55, 1); _f == 100 ? strcpy(#s, "100") : _f == 1000 ? strcpy(#s, "1k") : strcpy(#s, "10k");
   text_l(#s, f2x(_f) + 2 * SC, _gy + _gh + 2 * SC, 14 * SC); _f *= 10; );
-gfx_set(1, 1, 1, 0.10); gfx_line(_gx, g2y(0), _gx + _gw, g2y(0));
+_d = 0; loop(3, gfx_set(1, 1, 1, _d == 0 ? 0.12 : 0.05); gfx_line(_gx, g2y(_d), _gx + _gw, g2y(_d));
+  gfx_set(0.45, 0.48, 0.55, 1); sprintf(#s, "%d", _d); text_l(#s, _gx + 4 * SC, g2y(_d) - 14 * SC, 12 * SC); _d -= 12; );
 _am = slider1 / 100;
 _fh = 20 * (slider2 / 20) ^ _am; _fl = 20000 * (slider3 / 20000) ^ _am;
 acc(1); _px = -1; _i = 0;
@@ -758,8 +765,8 @@ gfx_set(0.10, 0.11, 0.14, 1); gfx_rect(0, py - 4 * SC, WW, WH - py + 4 * SC, 1);
 function grp(label, s0, n, yk) local(x0 w)
 (
   x0 = 14 * SC + s0 * _ks + 3 * SC; w = n * _ks - 6 * SC;
-  gfx_set(0.125, 0.135, 0.17, 1); frect(x0, yk - _kr - 44 * SC, w, 2 * _kr + 70 * SC, 6 * SC);
-  fnt(4); acc(0.9); text_l(label, x0 + 8 * SC, yk - _kr - 42 * SC, 14 * SC);
+  gfx_set(0.125, 0.135, 0.17, 1); frect(x0, yk - _kr - 40 * SC, w, 2 * _kr + 62 * SC, 6 * SC);
+  fnt(4); acc(0.9); text_l(label, x0 + 8 * SC, yk - _kr - 38 * SC, 14 * SC);
 );
 function kn(id, slot, yk) ( knob(id, _kx0 + slot * _ks, yk, _kr, _ks - 4 * SC, knob_label(id), knob_value(id), ctl_get(id), id == 20); );
 // fila 1: cantidad | radio | saturacion | salida
