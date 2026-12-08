@@ -88,4 +88,21 @@ junto a Nube Satura 1.0 sacada de git como referencia). Cada caso va en su pista
 master de 64: todos los casos en 2 renders. `tests/lint.py` revisa lo que no se ve en los renders (EEL2 no distingue
 mayúsculas; la gráfica corre en otro hilo).
 
-RESULTADOS
+45 comprobaciones, 0 fallas:
+
+- **Igual que Nube Satura 1.0** (su modo Radio vieja, sacado de git), muestra por muestra: por defecto, sin
+  oversampling y a 8x, válvula con asimetría y Cantidad 50 %, lo-fi (8 bits, muestreo / 3.25, crujiente), escuchar
+  cambios y los 8 presets heredados: diferencia entre −162 y −600 dBFS (el mismo código).
+- **Igual que `claude_radio`** salvo su estática, que en −80 dB no se apaga (−81 dBFS de diferencia, todo ese ruido).
+- **Estática**: mismo nivel que Satura 1.0 (−53.8 dB RMS sobre silencio).
+- **Cantidad 0 = la señal original**, aun con vinilo, ondulación y lo-fi prendidos; **latencia** con oversampling
+  reportada y compensada por REAPER (la ráfaga sale en su lugar).
+- **Ondulación 20 cents**: el tono se corre hasta 20.0 cents, a ~0.5 Hz. **Vaivén 12**: 17.4 cents a 4.4 Hz (la
+  escala heredada).
+- **Vinilo −30 dB, 6/s**: 5.8 chasquidos por segundo, pico −24 dBFS; apagado, silencio.
+- **Frenar cinta** (1.5 s, automatizado de 1.0 a 3.5 s): antes de prender la salida es la entrada; a mitad del tiempo
+  el tono de 1 kHz está en 500 Hz; después, silencio hasta soltar; al soltar vuelve a la entrada en 10 ms.
+- **Presets**: ninguno se rompe ni salta de nivel (−2.2 a +2 dB RMS de la entrada; Teléfono +5.5 dB, igual que en
+  Satura 1.0).
+
+Una IA no oye: falta escuchar los presets nuevos.

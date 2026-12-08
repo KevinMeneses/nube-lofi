@@ -28,7 +28,8 @@ try:
     pr = subprocess.Popen(["/Applications/REAPER.app/Contents/MacOS/REAPER", "-newinst", "-nosplash", str(ROOT / "tests/ui_demo.lua")], stdout=log, stderr=log)
     pid = pr.pid; time.sleep(3)
     if "activating running instance" in (OUT / "reaper_ui.log").read_text(): raise SystemExit("ABORTADO: REAPER no abrio una instancia propia")
-    for _ in range(60):
+    # el REAPER propio tarda en arrancar (hasta ~3 min con el del usuario abierto)
+    for _ in range(800):
         if (OUT / "ui.txt").exists() and "done" in (OUT / "ui.txt").read_text(): break
         time.sleep(0.5)
     time.sleep(secs)
@@ -36,9 +37,11 @@ try:
     for _ in range(20):
         out = subprocess.run(["swift", str(ROOT / "tests/winpid.swift"), str(pid)], capture_output=True, text=True).stdout
         w = [l.split(None, 5) for l in out.splitlines() if "Nube Lofi" in l]
+        # sin permiso para leer titulos: la ventana del FX es la de 1000 de ancho (el tamanio de @gfx)
+        w = w or [l.split(None, 5) for l in out.splitlines() if len(l.split()) >= 5 and l.split()[3] == "1000"]
         if w: break
         time.sleep(0.5)
-    if not w: raise SystemExit("no aparecio la ventana del FX")
+    if not w: print(out); raise SystemExit("no aparecio la ventana del FX")
     subprocess.run(["screencapture", "-x", "-o", "-l", w[0][0], str(path)], check=True)
     print("captura", path, w[0][3], "x", w[0][4])
 finally:
