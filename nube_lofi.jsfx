@@ -624,7 +624,12 @@ lb && drag ? (
 rb && !last_rb ? ( hover_id == 140 ? menu_presets(); );
 mouse_wheel != 0 ? (
   _w = mouse_wheel / 120;
-  is_knob(hover_id) ? ctl_set(hover_id, ctl_get(hover_id) + _w * (shift ? 0.002 : 0.012)) :
+  // la rueda mueve al menos un paso de la perilla: con ruedas finas (o trackpad) el movimiento es tan chico que el
+  // redondeo al paso lo dejaba igual
+  is_knob(hover_id) ? (
+    _wv = slider(hover_id); ctl_set(hover_id, ctl_get(hover_id) + _w * (shift ? 0.002 : 0.012));
+    slider(hover_id) == _wv ? ( ctl_info(hover_id); ctl_setv(hover_id, _wv + (_w > 0 ? ci_p : -ci_p)); );
+  ) :
   hover_id == 140 ? ctl_setv(1, slider1 + _w * (shift ? 1 : 5));
   mouse_wheel = 0;
 );

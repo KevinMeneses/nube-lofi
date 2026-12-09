@@ -85,7 +85,7 @@ Enlaza `nube_lofi.jsfx` en `Effects/Nube Lofi/`. Con ReaPack se instala solo.
 `tests/run.sh` (REAPER + Python con numpy, scipy y soundfile: `NUBE_PY=/ruta/a/python tests/run.sh`). Abre un REAPER
 **propio** (`-newinst`), no toca el que está abierto; desde un worktree prueba un enlace aparte (`Effects/Nube Lofi Dev`,
 junto a Nube Satura 1.0 sacada de git como referencia). Cada caso va en su pista y sale por su par de canales de un
-master de 64: todos los casos en 2 renders. `tests/lint.py` revisa lo que no se ve en los renders (EEL2 no distingue
+master de 64: todos los casos en 2 renders. `tests/captura.py [preset]` saca la captura; `tests/lint.py` revisa lo que no se ve en los renders (EEL2 no distingue
 mayúsculas; la gráfica corre en otro hilo).
 
 45 comprobaciones, 0 fallas:
@@ -104,5 +104,10 @@ mayúsculas; la gráfica corre en otro hilo).
   el tono de 1 kHz está en 500 Hz; después, silencio hasta soltar; al soltar vuelve a la entrada en 10 ms.
 - **Presets**: ninguno se rompe ni salta de nivel (−2.2 a +2 dB RMS de la entrada; Teléfono +5.5 dB, igual que en
   Satura 1.0).
+
+**Con el mouse** (`tests/ui_test.py`, REAPER propio, música sonando con el master en −inf): 43 comprobaciones, 0 fallas:
+las 18 perillas (arrastrar arriba y abajo, doble clic al valor por defecto, rueda), los 4 tipos, oversampling,
+escuchar cambios, frenar cinta, arrastrar en la gráfica (Cantidad) y los presets desde el menú y con clic derecho.
+REAPER pierde algunos clics inyectados: se repiten. No mover el mouse mientras corre.
 
 Una IA no oye: falta escuchar los presets nuevos.
